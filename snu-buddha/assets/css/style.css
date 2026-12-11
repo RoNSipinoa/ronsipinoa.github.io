@@ -88,6 +88,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-bright); o
 .masthead nav a { color: var(--text); padding-block: 4px; border-bottom: 1px solid transparent; }
 .masthead nav a:hover { color: var(--gold); border-bottom-color: var(--line); }
 
+/* 언어 선택: 메뉴 끝에 가는 금선으로 갈라 둔다 */
+.masthead nav .lang { position: relative; color: var(--gold); }
+.masthead nav .lang::before {
+  content: ""; position: absolute; top: .45em; bottom: .45em;
+  left: calc(clamp(16px, 3vw, 34px) / -2);
+  border-left: 1px solid var(--line);
+}
+
 /* ── 첫 화면 ───────────────────────────── */
 
 .hero {
@@ -251,6 +259,7 @@ figcaption { margin-top: 9px; font-family: var(--sans); font-size: .8rem; line-h
 @media (max-width: 480px) {
   .masthead { padding-block: 16px; }
   .masthead nav { width: 100%; justify-content: space-between; gap: 8px; }
+  .masthead nav .lang::before { display: none; }
   .facts > div { grid-template-columns: 5.5em minmax(0, 1fr); }
   .facts small { display: block; margin-left: 0; }
 }
@@ -264,3 +273,26 @@ figcaption { margin-top: 9px; font-family: var(--sans); font-size: .8rem; line-h
 .community-photo { margin-bottom: clamp(48px, 7vw, 88px); }
 .community-photo img { width: 100%; height: auto; }
 .community-photo figcaption { max-width: 70em; }
+
+/* ── 영어 페이지 (en/) ─────────────────────
+   라틴 글자는 한글보다 폭이 넓고 행간이 덜 필요해서 몇 군데만 따로 맞춘다. */
+html:lang(en) body { line-height: 1.72; }
+html:lang(en) h1 { font-size: clamp(2.1rem, 4.5vw, 3.35rem); line-height: 1.14; letter-spacing: -.025em; text-wrap: balance; }
+html:lang(en) h1 .h1-over { display: block; margin-bottom: .5em; font-size: .44em; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
+html:lang(en) h2, html:lang(en) h3 { letter-spacing: -.012em; }
+html:lang(en) .lead { max-width: 34em; }
+html:lang(en) .facts > div { grid-template-columns: 9em minmax(0, 1fr); }
+html:lang(en) .month { grid-template-columns: 5.6em minmax(0, 1fr); }
+html:lang(en) .month h3 { font-size: 1.15rem; }
+html:lang(en) .event { grid-template-columns: 8.4em 5.6em minmax(0, 1fr) auto; }
+html:lang(en) .slogan { font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: -.025em; }
+html:lang(en) cite { font-style: italic; }
+html:lang(en) cite:lang(ko) { font-style: normal; }
+
+@media (max-width: 720px) {
+  html:lang(en) .month { grid-template-columns: minmax(0, 1fr); }
+  html:lang(en) .event { grid-template-columns: minmax(0, 1fr) auto; }
+}
+@media (max-width: 480px) {
+  html:lang(en) .facts > div { grid-template-columns: 6.4em minmax(0, 1fr); }
+}
